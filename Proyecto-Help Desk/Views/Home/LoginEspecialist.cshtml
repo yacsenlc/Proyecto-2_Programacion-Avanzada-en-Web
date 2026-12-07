@@ -1,0 +1,218 @@
+﻿@{
+    ViewData["Title"] = "Modo Especialista";
+}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height: 85vh;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <div class="card shadow-lg border-0"
+         style="width: 430px; border-radius: 15px;">
+
+        <div class="card-body p-5 text-center">
+
+            <i class="bi bi-person-circle"
+               style="font-size: 75px; color: #0d6efd;"></i>
+
+            <h2 class="mt-3">Iniciar sesión Especialista</h2>
+
+            <p class="text-muted mb-4">
+                Ingresa tus credenciales especiales para continuar
+            </p>
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Home"
+                  asp-action="LoginEspecialist"
+                  method="post">
+
+                <div class="mb-3 text-start">
+                    <label class="form-label">Especialista</label>
+                    <input type="text"
+                           name="Especialista"
+                           class="form-control"
+                           placeholder="Ingrese su usuario especialista"
+                           required />
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password"
+                           name="passw"
+                           class="form-control"
+                           placeholder="Ingrese su contraseña"
+                           required />
+                </div>
+
+                <div class="text-end mb-4">
+                    <a href="#" class="text-decoration-none"
+                       onclick="abrirRecuperacion(); return false;">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary btn-lg w-100">
+                    Ingresar
+                </button>
+
+            </form>
+
+            <div class="mt-3">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="text-secondary text-decoration-none">
+                    Volver al inicio
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL RECUPERAR CONTRAS<!-- VENTANA RECUPERAR CONTRASEÑA -->
+
+<div class="modal fade" id="recuperarModal"
+     tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Recuperar contraseña
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        onclick="cerrarRecuperacion()">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    Ingresa tu correo electrónico para recibir
+                    las instrucciones de recuperación.
+                </p>
+
+                <form asp-controller="Home"
+                      asp-action="LoginEspecialist"
+                      method="post">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input type="email"
+                               name="correo"
+                               class="form-control"
+                               placeholder="ejemplo@correo.com"
+                               required />
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-primary w-100"
+                            onclick="mostrarMensajeExito()">
+                        <i class="bi bi-send"></i> Enviar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL DE ÉXITO -->
+<div class="modal fade" id="modalEnvioExitoso" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-3">
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <i class="bi bi-check-circle-fill text-success"
+                       style="font-size: 75px;"></i>
+                </div>
+
+                <h3 class="fw-bold text-success">
+                    ¡Enviado con éxito!
+                </h3>
+
+                <p class="text-muted mt-3">
+                    Tu solicitud de recuperación ha sido procesada.
+                    Si el correo está registrado, recibirás las instrucciones.
+                </p>
+
+                <button type="button"
+                        class="btn btn-success px-5 mt-3"
+                        onclick="cerrarMensajeExito()">
+                    Aceptar
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function abrirRecuperacion() {
+
+        var modalElemento = document.getElementById('recuperarModal');
+
+        var modal = new bootstrap.Modal(modalElemento);
+
+        modal.show();
+    }
+
+    function cerrarRecuperacion() {
+
+        var modalElemento = document.getElementById('recuperarModal');
+
+        var modal = bootstrap.Modal.getInstance(modalElemento);
+
+        if (modal) {
+            modal.hide();
+        }
+
+    }
+
+    function mostrarMensajeExito() {
+
+        const modal = document.getElementById("modalEnvioExitoso");
+
+        bootstrap.Modal.getOrCreateInstance(modal).show();
+
+    }
+
+    function cerrarMensajeExito() {
+
+        const modalElemento = document.getElementById("modalEnvioExitoso");
+
+        const modal = bootstrap.Modal.getInstance(modalElemento);
+
+        if (modal) {
+            modal.hide();
+        }
+
+    }
+
+</script>
